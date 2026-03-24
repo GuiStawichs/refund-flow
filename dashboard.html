@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RefundFlow — Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard-page">
+  <div class="dashboard-layout">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-icon">💸</span>
+        <div>
+          <h1 class="topbar-title">RefundFlow</h1>
+          <p class="topbar-subtitle">Dashboard analítica</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle>
+          <span>🌗</span>
+          <span data-theme-label>Modo escuro</span>
+        </button>
+        <a href="reembolsos.html" class="btn-secondary">Ver todos</a>
+        <a href="novo-reembolso.html" class="btn-primary">+ Novo reembolso</a>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="hero hero-gradient">
+        <div>
+          <p class="hero-eyebrow">Painel principal</p>
+          <h2 class="hero-title">Olá, Guilherme 👋</h2>
+          <p class="hero-text">
+            Veja o panorama financeiro, descubra onde os gastos se concentram e filtre a visão por colaborador.
+          </p>
+        </div>
+
+        <div class="hero-pill-group">
+          <span class="hero-pill"><strong id="hero-total-registros">0</strong> registros</span>
+          <span class="hero-pill"><strong id="hero-colaboradores">0</strong> colaboradores</span>
+        </div>
+      </section>
+
+      <section class="cards-resumo" id="cards-resumo">
+        <article class="card-resumo destaque">
+          <p class="card-label">Total solicitado</p>
+          <h3 class="card-value" id="total-solicitado">R$ 0,00</h3>
+          <span class="card-detail" id="detail-total-solicitado">Todas as solicitações</span>
+        </article>
+
+        <article class="card-resumo">
+          <p class="card-label">Pendentes</p>
+          <h3 class="card-value" id="total-pendentes">0</h3>
+          <span class="card-detail">Aguardando análise</span>
+        </article>
+
+        <article class="card-resumo">
+          <p class="card-label">Categoria líder</p>
+          <h3 class="card-value card-value-sm" id="categoria-lider">—</h3>
+          <span class="card-detail" id="categoria-lider-detail">Sem dados</span>
+        </article>
+
+        <article class="card-resumo">
+          <p class="card-label">Maior reembolso</p>
+          <h3 class="card-value card-value-sm" id="maior-reembolso">R$ 0,00</h3>
+          <span class="card-detail" id="maior-reembolso-detail">Sem dados</span>
+        </article>
+      </section>
+
+      <section class="painel-grid-2">
+        <article class="painel-card">
+          <div class="painel-header compact">
+            <div>
+              <p class="painel-eyebrow">Visão personalizada</p>
+              <h3 class="painel-title">Filtro por colaborador</h3>
+            </div>
+          </div>
+
+          <div class="filtro-colaborador-box">
+            <label for="dashboard-colaborador">Exibir dados de</label>
+            <select id="dashboard-colaborador" class="input-dashboard"></select>
+            <p class="helper-text">Selecione um colaborador para ver uma tabela individual e os indicadores recalculados.</p>
+          </div>
+        </article>
+
+        <article class="painel-card stats-highlight">
+          <div class="painel-header compact">
+            <div>
+              <p class="painel-eyebrow">Insight rápido</p>
+              <h3 class="painel-title">Leitura do momento</h3>
+            </div>
+          </div>
+
+          <div class="insight-card-body">
+            <p class="insight-text" id="insight-text">Cadastre reembolsos para começar a analisar os gastos.</p>
+            <div class="mini-insights">
+              <div>
+                <span class="mini-insight-label">Último registro</span>
+                <strong id="mini-ultimo-registro">—</strong>
+              </div>
+              <div>
+                <span class="mini-insight-label">Status dominante</span>
+                <strong id="mini-status-dominante">—</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="charts-grid">
+        <article class="painel-card">
+          <div class="painel-header compact">
+            <div>
+              <p class="painel-eyebrow">Análise por categoria</p>
+              <h3 class="painel-title">Tipos de gasto</h3>
+            </div>
+          </div>
+          <div id="chart-categorias" class="chart-list"></div>
+        </article>
+
+        <article class="painel-card">
+          <div class="painel-header compact">
+            <div>
+              <p class="painel-eyebrow">Fluxo operacional</p>
+              <h3 class="painel-title">Status dos reembolsos</h3>
+            </div>
+          </div>
+          <div id="chart-status" class="status-chart-grid"></div>
+        </article>
+
+        <article class="painel-card">
+          <div class="painel-header compact">
+            <div>
+              <p class="painel-eyebrow">Tendência</p>
+              <h3 class="painel-title">Gastos por mês</h3>
+            </div>
+          </div>
+          <div id="chart-meses" class="bars-chart"></div>
+        </article>
+
+        <article class="painel-card">
+          <div class="painel-header compact">
+            <div>
+              <p class="painel-eyebrow">Comparativo</p>
+              <h3 class="painel-title">Total por colaborador</h3>
+            </div>
+          </div>
+          <div id="chart-colaboradores" class="chart-list"></div>
+        </article>
+      </section>
+
+      <section class="painel-tabela">
+        <div class="painel-header">
+          <div>
+            <p class="painel-eyebrow">Registros recentes</p>
+            <h3 class="painel-title" id="titulo-tabela-recentes">Últimas solicitações</h3>
+          </div>
+          <span class="badge-soft" id="badge-tabela-recentes">4 mais recentes</span>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="tabela-reembolsos">
+            <thead>
+              <tr>
+                <th>Colaborador</th>
+                <th>Categoria</th>
+                <th>Data</th>
+                <th>Valor</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-tabela-reembolsos"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <p class="creditos">Desenvolvido por <strong>Guilherme Stawichs</strong></p>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

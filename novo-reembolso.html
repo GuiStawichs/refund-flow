@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RefundFlow — Novo Reembolso</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard-page">
+  <div class="dashboard-layout">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-icon">💸</span>
+        <div>
+          <h1 class="topbar-title">RefundFlow</h1>
+          <p class="topbar-subtitle">Cadastro de solicitação</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle>
+          <span>🌗</span>
+          <span data-theme-label>Modo escuro</span>
+        </button>
+        <a href="dashboard.html" class="btn-secondary">← Voltar</a>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="hero">
+        <div>
+          <p class="hero-eyebrow">Cadastro</p>
+          <h2 class="hero-title">Novo reembolso</h2>
+          <p class="hero-text">Preencha os dados abaixo para registrar uma nova solicitação com comprovante opcional.</p>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <form id="form-reembolso" class="form-reembolso" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="colaborador">Colaborador</label>
+              <input type="text" id="colaborador" placeholder="Digite o nome" />
+            </div>
+
+            <div class="form-group">
+              <label for="categoria">Categoria</label>
+              <select id="categoria">
+                <option value="">Selecione</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Alimentação">Alimentação</option>
+                <option value="Hospedagem">Hospedagem</option>
+                <option value="Outros">Outros</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="data">Data</label>
+              <input type="date" id="data" />
+            </div>
+
+            <div class="form-group">
+              <label for="valor">Valor</label>
+              <input type="number" id="valor" placeholder="0,00" step="0.01" min="0" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" rows="5" placeholder="Descreva o motivo do reembolso"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="comprovante">Comprovante (opcional)</label>
+            <input type="file" id="comprovante" accept="image/*,.pdf" />
+            <p class="helper-text">Para o demo, prefira arquivos pequenos.</p>
+            <div class="file-preview" id="file-preview">Nenhum comprovante selecionado.</div>
+          </div>
+
+          <p class="erro-msg" id="mensagem-form"></p>
+
+          <div class="form-actions">
+            <a href="dashboard.html" class="btn-secondary">Cancelar</a>
+            <button type="submit" class="btn-primary">Salvar reembolso</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <p class="creditos">Desenvolvido por <strong>Guilherme Stawichs</strong></p>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="novo-reembolso.js"></script>
+</body>
+</html>

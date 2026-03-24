@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RefundFlow — Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-page">
+  <div class="theme-floating">
+    <button class="theme-toggle" type="button" data-theme-toggle>
+      <span>🌗</span>
+      <span data-theme-label>Modo escuro</span>
+    </button>
+  </div>
+
+  <main class="login-shell">
+    <section class="login-showcase">
+      <p class="section-eyebrow">Sistema de reembolsos</p>
+      <h1>Organize, analise e apresente gastos com mais clareza.</h1>
+      <p>
+        Um projeto de portfólio com dashboard, gráficos, filtros avançados, exportação e visão por colaborador.
+      </p>
+
+      <div class="showcase-bullets">
+        <span>✓ Dashboard com indicadores</span>
+        <span>✓ Filtros avançados</span>
+        <span>✓ Relatório exportável</span>
+      </div>
+    </section>
+
+    <section class="login-card">
+      <div class="login-brand">
+        <span class="brand-icon">💸</span>
+        <div>
+          <h2 class="brand-name">RefundFlow</h2>
+          <p class="brand-caption">Acesse sua conta demo</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="seu@email.com" autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+
+        <p class="erro-msg" id="erro-msg"></p>
+
+        <button class="btn-primary btn-block" id="btn-entrar" type="submit">Entrar no painel</button>
+      </form>
+
+      <div class="login-footer-note">
+        <p>Use qualquer e-mail e senha para entrar.</p>
+        <p class="creditos">Desenvolvido por <strong>Guilherme Stawichs</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RefundFlow — Todos os Reembolsos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard-page">
+  <div class="dashboard-layout">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-icon">💸</span>
+        <div>
+          <h1 class="topbar-title">RefundFlow</h1>
+          <p class="topbar-subtitle">Histórico completo</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle>
+          <span>🌗</span>
+          <span data-theme-label>Modo escuro</span>
+        </button>
+        <a href="dashboard.html" class="btn-secondary">← Dashboard</a>
+        <a href="novo-reembolso.html" class="btn-primary">+ Novo reembolso</a>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="hero">
+        <div>
+          <p class="hero-eyebrow">Consulta completa</p>
+          <h2 class="hero-title">Todos os reembolsos</h2>
+          <p class="hero-text">Filtre, edite status, veja detalhes e exporte um relatório em CSV.</p>
+        </div>
+      </section>
+
+      <section class="painel-tabela">
+        <div class="painel-header">
+          <div>
+            <p class="painel-eyebrow">Filtros e listagem</p>
+            <h3 class="painel-title">Histórico completo</h3>
+          </div>
+          <div class="header-inline-actions">
+            <button id="btn-exportar-csv" class="btn-secondary" type="button">Exportar CSV</button>
+          </div>
+        </div>
+
+        <div class="filtros-barra filtros-barra-full">
+          <div class="filtro-item">
+            <label for="filtro-nome">Nome</label>
+            <input type="text" id="filtro-nome" placeholder="Buscar colaborador" />
+          </div>
+
+          <div class="filtro-item">
+            <label for="filtro-status">Status</label>
+            <select id="filtro-status">
+              <option value="">Todos</option>
+              <option value="Pendente">Pendente</option>
+              <option value="Aprovado">Aprovado</option>
+              <option value="Pago">Pago</option>
+            </select>
+          </div>
+
+          <div class="filtro-item">
+            <label for="filtro-categoria">Categoria</label>
+            <select id="filtro-categoria">
+              <option value="">Todas</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Alimentação">Alimentação</option>
+              <option value="Hospedagem">Hospedagem</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </div>
+
+          <div class="filtro-item">
+            <label for="filtro-data">Data</label>
+            <input type="date" id="filtro-data" />
+          </div>
+        </div>
+
+        <div class="filtros-acoes filtros-acoes-between">
+          <p class="helper-text" id="contador-resultados">0 resultados</p>
+          <button id="btn-limpar-filtros" class="btn-secondary" type="button">Limpar filtros</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="tabela-reembolsos tabela-reembolsos-wide">
+            <thead>
+              <tr>
+                <th>Colaborador</th>
+                <th>Categoria</th>
+                <th>Data</th>
+                <th>Valor</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-tabela-reembolsos"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination-bar">
+          <button id="btn-pagina-anterior" class="btn-secondary" type="button">Anterior</button>
+          <span class="pagination-info" id="pagination-info">Página 1 de 1</span>
+          <button id="btn-proxima-pagina" class="btn-secondary" type="button">Próxima</button>
+        </div>
+      </section>
+    </main>
+
+    <p class="creditos">Desenvolvido por <strong>Guilherme Stawichs</strong></p>
+  </div>
+
+  <div class="modal-overlay hidden" id="modal-detalhes-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="painel-eyebrow">Detalhes do reembolso</p>
+          <h3 class="painel-title" id="modal-titulo">Solicitação</h3>
+        </div>
+        <button class="icon-btn" id="fechar-modal" type="button">✕</button>
+      </div>
+
+      <div class="modal-grid" id="modal-conteudo"></div>
+      <div class="modal-comprovante" id="modal-comprovante"></div>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="reembolsos.js"></script>
+</body>
+</html>
